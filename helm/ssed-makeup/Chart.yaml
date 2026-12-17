@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ssed-makeup
+description: TaskFlow application chart for the SSED DevOps labs
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
