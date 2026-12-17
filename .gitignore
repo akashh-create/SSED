@@ -1,0 +1,11 @@
+.env
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform/destroy.log
+node_modules/
+frontend/dist/
+coverage/
+report.json
+junit.xml
+.DS_Store
