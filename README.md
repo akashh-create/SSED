@@ -118,7 +118,9 @@ docker compose -f monitoring/docker-compose.yml up -d
 
 Open Prometheus at <http://127.0.0.1:9090> and Grafana at <http://127.0.0.1:3000> (default lab credentials `admin` / `admin`; change them locally as appropriate). Prometheus scrapes its own endpoint, the TaskFlow API, cAdvisor, and node-exporter. Grafana provisions Prometheus plus the `TaskFlow Overview` dashboard automatically. The alerts include p95 latency, backend availability, and HTTP 5xx rate. Generate API traffic with a load tool and inspect the dashboard and Prometheus `/api/v1/alerts` endpoint. Set `REQUIRE_FIRING_ALERT=true` only when you have caused an alert to become pending or firing.
 
-Node-exporter and cAdvisor require Docker host access and may expose incomplete host-level metrics under Docker Desktop. If you change ports or Grafana credentials, update `verify.env`.
+Prometheus's Graph page starts with an empty query; enter a PromQL expression and select **Execute** to see data. For example, use `up` to see scrape health, `histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))` for API p95 latency, or `sum(rate(http_requests_total[5m]))` for request throughput. Choose the **Graph** tab to see a time series. A zero HTTP 5xx rate is displayed as `0` in the dashboard rather than an empty panel.
+
+Node-exporter and cAdvisor require Docker host access and may expose incomplete host-level metrics under Docker Desktop. The sample cAdvisor metrics identify containers with an `id` label, so the dashboard filters container CPU and memory series using `id="/docker/..."`. If you change ports or Grafana credentials, update `verify.env`.
 
 ## Verification
 

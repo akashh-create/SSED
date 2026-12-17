@@ -25,7 +25,7 @@
       "fieldConfig": {"defaults": {"unit": "percentunit"}, "overrides": []},
       "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
       "id": 3,
-      "targets": [{"expr": "sum(rate(http_requests_total{status=~\"5..\"}[5m])) / clamp_min(sum(rate(http_requests_total[5m])), 0.001)", "legendFormat": "5xx fraction", "refId": "A"}],
+      "targets": [{"expr": "(sum(rate(http_requests_total{status=~\"5..\"}[5m])) / clamp_min(sum(rate(http_requests_total[5m])), 0.001)) or vector(0)", "legendFormat": "5xx fraction", "refId": "A"}],
       "title": "HTTP error rate",
       "type": "timeseries"
     },
@@ -34,7 +34,7 @@
       "fieldConfig": {"defaults": {"unit": "cores"}, "overrides": []},
       "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
       "id": 4,
-      "targets": [{"expr": "sum(rate(container_cpu_usage_seconds_total{name!=\"\"}[5m]))", "legendFormat": "CPU cores", "refId": "A"}],
+      "targets": [{"expr": "sum(rate(container_cpu_usage_seconds_total{id=~\"/docker/.+\"}[5m]))", "legendFormat": "CPU cores", "refId": "A"}],
       "title": "Container CPU utilization",
       "type": "timeseries"
     },
@@ -43,7 +43,7 @@
       "fieldConfig": {"defaults": {"unit": "bytes"}, "overrides": []},
       "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16},
       "id": 5,
-      "targets": [{"expr": "sum(container_memory_working_set_bytes{name!=\"\"})", "legendFormat": "working set", "refId": "A"}],
+      "targets": [{"expr": "sum(container_memory_working_set_bytes{id=~\"/docker/.+\"})", "legendFormat": "working set", "refId": "A"}],
       "title": "Container memory utilization",
       "type": "timeseries"
     }
